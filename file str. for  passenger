@@ -1,0 +1,74 @@
+passenger-web/
+├── public/                 # Static assets (Favicon, Logo, etc.)
+│   └── vite.svg
+│
+├── src/
+│   ├── assets/             # Images, custom icons
+│   │   └── images/
+│   │
+│   ├── components/         # Reusable UI Components
+│   │   ├── common/         # Buttons, Inputs, Loaders, Modals (Sabke liye)
+│   │   │   ├── Button.jsx
+│   │   │   ├── Input.jsx
+│   │   │   └── Navbar.jsx
+│   │   ├── passenger/      # Passenger specific components
+│   │   │   ├── BusCard.jsx
+│   │   │   └── MapView.jsx # Week 6 ke liye
+│   │   ├── admin/          # Admin specific components
+│   │   │   ├── Sidebar.jsx
+│   │   │   └── DataTable.jsx
+│   │   └── driver/         # Driver specific components
+│   │       └── TripControls.jsx
+│   │
+│   ├── layouts/            # Page Layout Wrappers (Headers, Footers, Sidebars)
+│   │   ├── AuthLayout.jsx      # Login/Signup layout
+│   │   ├── PassengerLayout.jsx # Passenger screens ka wrapper
+│   │   ├── AdminLayout.jsx     # Admin dashboard wrapper
+│   │   └── DriverLayout.jsx    # Driver dashboard wrapper
+│   │
+│   ├── pages/              # Main Screens / Pages
+│   │   ├── auth/           
+│   │   │   ├── Login.jsx
+│   │   │   └── Signup.jsx
+│   │   ├── passenger/      # Week 5 & 6 Screens
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Profile.jsx
+│   │   │   ├── RouteSearch.jsx # Maps + Routes
+│   │   │   ├── Favorites.jsx
+│   │   │   └── Notifications.jsx
+│   │   ├── admin/          # Week 7 Screens
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   ├── ManageOrganizations.jsx
+│   │   │   ├── ManageDrivers.jsx
+│   │   │   └── ManageBuses.jsx
+│   │   └── driver/         # Week 8 Screens
+│   │       ├── DriverDashboard.jsx
+│   │       └── ActiveTrip.jsx  # Jisme GPS start hoga
+│   │
+│   ├── routes/             # React Router Setup
+│   │   ├── AppRoutes.jsx   # Saare routes define honge yahan
+│   │   └── ProtectedRoute.jsx # Role-based access logic (e.g. sirf admin aaye)
+│   │
+│   ├── services/           # Backend se communication (API & Sockets)
+│   │   ├── api.js          # Axios setup (Base URL, Interceptors)
+│   │   ├── auth.service.js # Login/Signup API calls
+│   │   ├── gps.service.js  # Browser Geolocation API setup (Week 8/9)
+│   │   └── socket.js       # WebSocket setup for Live Tracking (Week 9)
+│   │
+│   ├── context/            # Global State Management (React Context API)
+│   │   ├── AuthContext.jsx # User login status aur role manage karega
+│   │   └── LiveLocationContext.jsx # Bus ki live location state manage karega
+│   │
+│   ├── utils/              # Helper functions
+│   │   ├── constants.js    # API URLs, Role names, etc.
+│   │   └── helpers.js      # Time formatting, ETA calculation formatters
+│   │
+│   ├── App.jsx             # Main App Component (Provides Contexts & Routes)
+│   ├── main.jsx            # React Entry Point
+│   └── index.css           # Tailwind v4 setup (@import "tailwindcss";)
+│
+├── .env                    # Environment variables (VITE_API_URL, etc.)
+├── eslint.config.js        # Linter config
+├── package.json
+├── tailwind.config.js      # (Agar v3 hai, v4 me iski zaroorat kam padti hai)
+└── vite.config.js
