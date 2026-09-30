@@ -1,74 +1,53 @@
 passenger-web/
-├── public/                 # Static assets (Favicon, Logo, etc.)
+├── public/                 # Static assets (Favicons, Logo)
 │   └── vite.svg
 │
 ├── src/
-│   ├── assets/             # Images, custom icons
-│   │   └── images/
+│   ├── assets/             # Custom images or local icons
 │   │
-│   ├── components/         # Reusable UI Components
-│   │   ├── common/         # Buttons, Inputs, Loaders, Modals (Sabke liye)
+│   ├── components/         # Reusable UI pieces
+│   │   ├── common/         # Common elements (Buttons, Navbar, Inputs)
 │   │   │   ├── Button.jsx
 │   │   │   ├── Input.jsx
 │   │   │   └── Navbar.jsx
-│   │   ├── passenger/      # Passenger specific components
-│   │   │   ├── BusCard.jsx
-│   │   │   └── MapView.jsx # Week 6 ke liye
-│   │   ├── admin/          # Admin specific components
-│   │   │   ├── Sidebar.jsx
-│   │   │   └── DataTable.jsx
-│   │   └── driver/         # Driver specific components
-│   │       └── TripControls.jsx
+│   │   └── passenger/      # Passenger specific UI (Bus cards, Map views)
+│   │       ├── BusCard.jsx
+│   │       └── MapView.jsx
 │   │
-│   ├── layouts/            # Page Layout Wrappers (Headers, Footers, Sidebars)
-│   │   ├── AuthLayout.jsx      # Login/Signup layout
-│   │   ├── PassengerLayout.jsx # Passenger screens ka wrapper
-│   │   ├── AdminLayout.jsx     # Admin dashboard wrapper
-│   │   └── DriverLayout.jsx    # Driver dashboard wrapper
+│   ├── layouts/            # Page Layout Wrappers
+│   │   ├── AuthLayout.jsx      # Login/Signup pages ke liye background/layout
+│   │   └── MainLayout.jsx      # Dashboard, Profile, Routes ke liye header/nav layout
 │   │
-│   ├── pages/              # Main Screens / Pages
-│   │   ├── auth/           
-│   │   │   ├── Login.jsx
-│   │   │   └── Signup.jsx
-│   │   ├── passenger/      # Week 5 & 6 Screens
-│   │   │   ├── Dashboard.jsx
-│   │   │   ├── Profile.jsx
-│   │   │   ├── RouteSearch.jsx # Maps + Routes
-│   │   │   ├── Favorites.jsx
-│   │   │   └── Notifications.jsx
-│   │   ├── admin/          # Week 7 Screens
-│   │   │   ├── AdminDashboard.jsx
-│   │   │   ├── ManageOrganizations.jsx
-│   │   │   ├── ManageDrivers.jsx
-│   │   │   └── ManageBuses.jsx
-│   │   └── driver/         # Week 8 Screens
-│   │       ├── DriverDashboard.jsx
-│   │       └── ActiveTrip.jsx  # Jisme GPS start hoga
+│   ├── pages/              # Main Screens (Har URL ki apni screen)
+│   │   ├── Login.jsx           # /login
+│   │   ├── Signup.jsx          # /signup
+│   │   ├── Dashboard.jsx       # /dashboard (Nearby buses & live status)
+│   │   ├── Profile.jsx         # /profile (User info & settings)
+│   │   ├── BusList.jsx         # /buses (All buses list)
+│   │   ├── RouteSearch.jsx     # /routes (Search source & destination)
+│   │   ├── Favorites.jsx       # /favorites (Saved routes & buses)
+│   │   └── Notifications.jsx   # /notifications (Alerts & updates)
 │   │
-│   ├── routes/             # React Router Setup
-│   │   ├── AppRoutes.jsx   # Saare routes define honge yahan
-│   │   └── ProtectedRoute.jsx # Role-based access logic (e.g. sirf admin aaye)
+│   ├── routes/             # Routing setup
+│   │   ├── AppRoutes.jsx       # React Router configurations
+│   │   └── ProtectedRoute.jsx  # Check karega ki user logged-in hai ya nahi
 │   │
-│   ├── services/           # Backend se communication (API & Sockets)
-│   │   ├── api.js          # Axios setup (Base URL, Interceptors)
-│   │   ├── auth.service.js # Login/Signup API calls
-│   │   ├── gps.service.js  # Browser Geolocation API setup (Week 8/9)
-│   │   └── socket.js       # WebSocket setup for Live Tracking (Week 9)
+│   ├── services/           # Backend API communication
+│   │   ├── api.js              # Axios instance & Base URL
+│   │   └── auth.service.js     # Login & Signup API calls
 │   │
-│   ├── context/            # Global State Management (React Context API)
-│   │   ├── AuthContext.jsx # User login status aur role manage karega
-│   │   └── LiveLocationContext.jsx # Bus ki live location state manage karega
+│   ├── context/            # Global State Management
+│   │   └── AuthContext.jsx     # User session & token management
 │   │
-│   ├── utils/              # Helper functions
-│   │   ├── constants.js    # API URLs, Role names, etc.
-│   │   └── helpers.js      # Time formatting, ETA calculation formatters
+│   ├── utils/              # Helper functions (Formatters, etc.)
+│   │   └── helpers.js
 │   │
-│   ├── App.jsx             # Main App Component (Provides Contexts & Routes)
+│   ├── App.jsx             # Root Component
 │   ├── main.jsx            # React Entry Point
-│   └── index.css           # Tailwind v4 setup (@import "tailwindcss";)
+│   └── index.css           # Tailwind v4 import (@import "tailwindcss";)
 │
-├── .env                    # Environment variables (VITE_API_URL, etc.)
-├── eslint.config.js        # Linter config
-├── package.json
-├── tailwind.config.js      # (Agar v3 hai, v4 me iski zaroorat kam padti hai)
-└── vite.config.js
+├── .env                    # VITE_API_URL=http://127.0.0.1:8000/api/v1
+├── index.html
+├── package.json            # react, react-router-dom, axios, lucide-react
+├── vite.config.js          # Vite + Tailwind v4 plugin config
+└── eslint.config.js        # Linter setup
